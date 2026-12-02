@@ -13,7 +13,8 @@ USER root
 # This recipe requires a Debian/Ubuntu based Java image with apt-get.
 RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates curl && rm -rf /var/lib/apt/lists/*
 RUN test -n "$JENA_VERSION" && test -n "$JENA_SHA512" \
- && curl --fail --location --retry 3 "https://archive.apache.org/dist/jena/binaries/apache-jena-fuseki-${JENA_VERSION}.tar.gz" -o /tmp/jena.tar.gz \
+ && (curl --fail --silent --show-error --location --retry 2 "https://dlcdn.apache.org/jena/binaries/apache-jena-fuseki-${JENA_VERSION}.tar.gz" -o /tmp/jena.tar.gz \
+     || curl --fail --silent --show-error --location --retry 2 "https://archive.apache.org/dist/jena/binaries/apache-jena-fuseki-${JENA_VERSION}.tar.gz" -o /tmp/jena.tar.gz) \
  && echo "${JENA_SHA512}  /tmp/jena.tar.gz" | sha512sum -c - \
  && mkdir /opt/jena && tar -xzf /tmp/jena.tar.gz --strip-components=1 -C /opt/jena
 FROM base
