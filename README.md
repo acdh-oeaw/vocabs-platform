@@ -25,7 +25,7 @@ have no effect. This chart does not assume ingress-controller labels or install 
 ## Versioned stack
 
 Select `stack.version: "2026.09.0-dev"`. The compatibility registry resolves
-Skosmos 3.3 and Jena 5.4.0 with a shared image revision. It rejects unknown profiles,
+Skosmos 3.6 and Jena 5.4.0 with component image revisions. It rejects unknown profiles,
 independent runtime/importer tags, and unsupported overrides. The initial TDB1
 profile is a candidate: upstream Skosmos 3.3 uses the same Jena version but a TDB2
 assembler. There is **no ACDH-tested production profile yet**. See
@@ -134,7 +134,7 @@ so URL-free backend rendering still works; the environment example enables it.
 
 Anubis **v1.27.0** uses local bbolt storage on its own retained PVC by default.
 The gateway is restricted to **one replica**, with Recreate updates and a short
-availability gap. Nginx **1.30.5-alpine** includes njs for correct URI encoding.
+availability gap. Nginx **1.30.8-alpine** includes njs for correct URI encoding.
 The initial policy preserves machine/API/RDF access before browser challenges;
 it requires application-specific acceptance testing before production.
 See [the gateway runbook](docs/gateway.md) for redirects, CORS, proxy trust,

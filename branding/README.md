@@ -5,7 +5,7 @@ inventory and license review. Put Twig overrides in `custom-templates`, plugins
 in `plugins`, CSS in `css`, and image assets in `images`. The Dockerfile overlays
 these onto the verified upstream web root without vendoring Skosmos core.
 
-Paths are verified from upstream v3.3's Dockerfile: `/var/www/html/custom-templates`
+Paths are verified from upstream v3.6's Dockerfile: `/var/www/html/custom-templates`
 and `/var/www/html/plugins`; assets go into dedicated ACDH subdirectories under
 `resource/css` and `resource/pics`. Reference `resource/css/acdh/...` using
 `skosmos:customCss` and the corresponding image URLs from templates. These are

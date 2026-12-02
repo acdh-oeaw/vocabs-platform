@@ -13,6 +13,10 @@ on:
           - fuseki
           - jena-tools
           - vinyl
+      publish:
+        description: Push built images to GHCR
+        type: boolean
+        default: true
 permissions:
   contents: read
   packages: write
@@ -114,24 +118,26 @@ jobs:
           driver: docker-container
 
       - name: Login to GHCR
+        if: inputs.publish
         uses: docker/login-action@dbcb813823bdd20940b903addbd779551569679f # v4.6.0
         with:
           registry: ghcr.io
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Build and push versioned image
+      - name: Build versioned image
         uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
         with:
           context: .
           file: ${{ matrix.file }}
-          push: true
+          push: ${{ inputs.publish }}
           tags: ${{ matrix.tag }}
           build-args: ${{ matrix.build_args }}
           cache-from: type=gha,scope=${{ matrix.component }}
           cache-to: type=gha,mode=max,scope=${{ matrix.component }}
 
       - name: Verify published images are visible in GHCR
+        if: inputs.publish
         shell: bash
         run: |
           set -euo pipefail

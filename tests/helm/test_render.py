@@ -99,11 +99,12 @@ class Rendering(unittest.TestCase):
 
     def test_skosmos_profile_uses_real_upstream_tag(self):
         profile = yaml.safe_load(Path('chart/vocabs/compatibility.yaml').read_text())['profiles']['2026.09.0-dev']
-        self.assertEqual(profile['skosmos']['version'], '3.3')
-        self.assertEqual(profile['skosmos']['upstreamTag'], 'v3.3')
+        self.assertEqual(profile['skosmos']['version'], '3.6')
+        self.assertEqual(profile['skosmos']['upstreamTag'], 'v3.6')
         self.assertEqual(profile['imageRevision'], 'r1')
-        self.assertEqual(profile['skosmos']['imageRevision'], 'r12')
-        self.assertEqual(f"ghcr.io/acdh-oeaw/vocabs-skosmos:{profile['skosmos']['version']}-{profile['skosmos']['imageRevision']}", 'ghcr.io/acdh-oeaw/vocabs-skosmos:3.3-r12')
+        self.assertEqual(profile['skosmos']['imageRevision'], 'r1')
+        container = find(render(), 'Deployment', 'skosmos')['spec']['template']['spec']['containers'][0]
+        self.assertEqual(container['image'], 'ghcr.io/acdh-oeaw/vocabs-skosmos:3.6-r1')
 
     def test_example_and_swagger_ingress(self):
         v = yaml.safe_load(Path('environments/example.yaml').read_text())

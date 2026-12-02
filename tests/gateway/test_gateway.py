@@ -52,6 +52,7 @@ class Gateway(unittest.TestCase):
         self.assertEqual([c['name'] for c in pod['containers']],['anubis','nginx'])
         self.assertEqual(pod['containers'][0]['ports'],[{'name':'anubis','containerPort':8080}])
         self.assertNotIn('ports',pod['containers'][1])
+        self.assertEqual(pod['containers'][1]['image'], 'ghcr.io/nginx/nginx-unprivileged:1.30.8-alpine')
         env={e['name']:e.get('value') for e in pod['containers'][0]['env']}
         self.assertEqual(env['TARGET'],'http://127.0.0.1:8081')
         self.assertEqual(env['PUBLIC_URL'],URL)
