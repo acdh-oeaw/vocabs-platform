@@ -346,7 +346,7 @@ class Rendering(unittest.TestCase):
             find(docs,'StatefulSet')['spec']['template']['spec']['containers'][0]['image']
         )
         self.assertIn(
-            ':5.5.0-r2',
+            ':5.5.0-r1',
             find(docs,'Job')['spec']['template']['spec']['containers'][0]['image']
         )
     def test_activation_and_namespaces(self):
