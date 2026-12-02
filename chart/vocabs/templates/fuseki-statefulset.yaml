@@ -76,6 +76,9 @@ spec:
               readOnly: true
             - name: database
               mountPath: {{ .Values.fuseki.persistence.mountPath }}
+              {{- with .Values.fuseki.persistence.subPath }}
+              subPath: {{ . | quote }}
+              {{- end }}
             {{- if .Values.fuseki.auth.enabled }}
             - name: fuseki-shiro
               mountPath: /fuseki/shiro.ini

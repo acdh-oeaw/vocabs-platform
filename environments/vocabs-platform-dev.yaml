@@ -29,6 +29,7 @@ fuseki:
   replicas: 1
   persistence:
     mountPath: /fuseki/databases
+    subPath: jena63-import-test-20261202
   resources:
     requests: {cpu: 500m, memory: 1Gi}
     limits: {cpu: "2", memory: 3Gi}
@@ -55,7 +56,7 @@ fuseki:
       secretName: jena-vp-dev-tls
 data:
   activeClaim: vocabs-data-r006
-  revision: r006
+  revision: r006-jena63
   managedClaims:
     - name: vocabs-data-r006
       size: 40Gi
@@ -91,7 +92,7 @@ swagger:
       secretName: vocabsapi-vp-dev-tls
 vinyl:
   podAnnotations:
-    vocabs.acdh.oeaw.ac.at/data-revision: vocabs-data-r006/r006
+    vocabs.acdh.oeaw.ac.at/data-revision: vocabs-data-r006/r006-jena63
   service:
     type: ClusterIP
     port: 80

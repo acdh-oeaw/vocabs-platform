@@ -10,6 +10,7 @@ on:
         options:
           - all
           - skosmos
+          - jena
           - fuseki
           - jena-tools
           - vinyl
@@ -47,7 +48,7 @@ jobs:
           profile = yaml.safe_load(Path('chart/vocabs/compatibility.yaml').read_text())['profiles']['2026.09.0-dev']
           if profile['jena']['version'] != profile['importer']['jenaVersion']:
               raise SystemExit('Profile invariant violated: runtime Jena version must equal importer Jena version')
-          java_base = 'docker.io/library/eclipse-temurin:21-jdk-jammy@sha256:4cfc63a7118da9267c17e2c988e1599d83d5d64a3832a760f0e77c7e8f6b29f7'
+          java_base = profile['jena']['javaBaseImage']
           jena_version = profile['jena']['version']
           revision = profile['imageRevision']
           skosmos_revision = profile['skosmos'].get('imageRevision', revision)
@@ -92,9 +93,11 @@ jobs:
               },
           ]
           requested = os.environ['RELEASE_COMPONENT']
-          if requested not in {'all', 'skosmos', 'fuseki', 'jena-tools', 'vinyl'}:
+          if requested not in {'all', 'skosmos', 'jena', 'fuseki', 'jena-tools', 'vinyl'}:
               raise SystemExit(f'Unsupported container component: {requested}')
-          if requested != 'all':
+          if requested == 'jena':
+              matrix = [item for item in matrix if item['component'] in {'fuseki', 'jena-tools'}]
+          elif requested != 'all':
               matrix = [item for item in matrix if item['component'] == requested]
           print(f"matrix={json.dumps({'include': matrix}, separators=(',', ':'))}")
           PY

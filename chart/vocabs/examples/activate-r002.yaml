@@ -2,6 +2,9 @@
 data:
   activeClaim: vocabs-data-r002
   revision: r002
+fuseki:
+  persistence:
+    subPath: ""
 vinyl:
   podAnnotations:
     vocabs.acdh.oeaw.ac.at/data-revision: "vocabs-data-r002/r002"
