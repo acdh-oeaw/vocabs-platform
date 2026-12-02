@@ -25,10 +25,10 @@ have no effect. This chart does not assume ingress-controller labels or install 
 ## Versioned stack
 
 Select `stack.version: "2026.09.0-dev"`. The compatibility registry resolves
-Skosmos 3.6 and Jena 5.4.0 with component image revisions. It rejects unknown profiles,
-independent runtime/importer tags, and unsupported overrides. The initial TDB1
-profile is a candidate: upstream Skosmos 3.3 uses the same Jena version but a TDB2
-assembler. There is **no ACDH-tested production profile yet**. See
+Skosmos 3.6 and Jena 6.3.0 with component image revisions. It rejects unknown profiles,
+independent runtime/importer tags, and unsupported overrides. This profile uses
+TDB1 and JenaText. Upstream Skosmos 3.6 references Jena 6.2.0 and TDB2.
+There is **no ACDH-tested production profile yet**. See
 [stack versioning](docs/stack-versioning.md) and [upstream evidence](docs/upstream-verification.md).
 
 ## Layout

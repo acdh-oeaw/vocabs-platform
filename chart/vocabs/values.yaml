@@ -131,6 +131,7 @@ fuseki:
   java: {xms: 512m, xmx: 2g}
   persistence:
     mountPath: /fuseki/databases # Same path in runtime AND importer assembler.
+    subPath: "" # Prepared database directory within the active PVC, for Fuseki only.
   config:
     existingConfigMap: "" # assembler.ttl key; same assembler mounts in importer.
     revision: ""

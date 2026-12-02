@@ -8,11 +8,12 @@ archive hashes from the registry. Import pods also verify the image's embedded
 JENA_VERSION against the selected profile. Independent Jena version values are
 not supported.
 
-`2026.09.0-dev` is a development candidate, not a tested production declaration.
-Skosmos v3.3's Docker Compose specifies Jena 5.4.0, but its reference assembler
-uses TDB2. This repository deliberately starts with requested TDB1 and JenaText;
-that difference needs integration testing. Jena 5.4.0 is not preselected as the
-final production version.
+`2026.09.0-dev` pairs Skosmos 3.6 with Jena 6.3.0, TDB1 and JenaText for
+development. Skosmos 3.6's Docker Compose uses Jena 6.2.0 and TDB2.
+The development environment mounts the separately imported TDB1 database through
+`fuseki.persistence.subPath`. When activating a new claim whose data lives at
+its root, set `subPath` to `""`. The previous Helm release can restore the old
+image and root mount together.
 
 New Skosmos/Jena release → candidate profile → build candidate images → integration
 tests → representative import → JenaText/search tests → staging → record ACDH

@@ -1,5 +1,4 @@
-# Development candidates only. Image tags below are build targets, not published artifacts.
-# Upstream Skosmos v3.3 uses Jena 5.4.0 with TDB2; TDB1 here is an ACDH candidate.
+# Development candidates only. Skosmos v3.6 references Jena 6.2.0 with TDB2.
 profiles:
   "2026.09.0-dev":
     status: development
@@ -9,16 +8,17 @@ profiles:
       upstreamTag: "v3.6"
       imageRevision: "r1"
     jena:
-      version: "5.4.0"
-      toolsSha512: "0d1d13dd8bb098b28996ffd9871f3a42f54984ac276c10dab0c0d2ccd8c66d69737f20bc3fc05f1ee3a2ceeacba318ef5f1a1f4fd2cba19041210675fac245ed"
-      fusekiSha512: "41a161d058e3f5ee96f2f4e49494cb4b1ca7413d575465f90e312e2a2711adc2e4bb91dcc6fb6f7006ff5d7c095beb4bb84fab3f055520d51b6d71ef975d601f"
+      version: "6.3.0"
+      javaBaseImage: "docker.io/library/eclipse-temurin:21.0.13.1_2-jdk-jammy@sha256:d8f38a1b0dd10ea48bfdd161614157d29ef6154ca86371446dcd54cadcda8faf"
+      toolsSha512: "828ac4bc3b377eacbadd888de5558039688a28eb5357fc741c2eb833582447f53455f75857bd1c832114c9d58beb671d581bad84ea5f0f31d3aff74fe805f0ce"
+      fusekiSha512: "18bb611a667d70842243b423fecd36c247e43d495d12889908e38711b57bea547d07641bd8b6dcacba6e40c019e6fce736adb3240e63799676bfba31c3e3bc7f"
     storage:
       engine: TDB1
     search:
       engine: JenaText
     importer:
-      jenaVersion: "5.4.0"
-      imageRevision: "r2"
+      jenaVersion: "6.3.0"
+      imageRevision: "r1"
     vinyl:
       version: "9.1.0"
       sha256: "3840a06dd0cd212fd1e3beeb8b086dbd7c35ca31cfe1962fe2586363a63410aa"

@@ -56,7 +56,7 @@ mkdir -- "$destination" # Do not clean up on failure: partial loads remain visib
 "$loader" --loc="$destination" "$@"
 
 if [ "${BUILD_TEXT_INDEX:-true}" = true ]; then
-  # Verified class in jena-cmds 5.4.0; no standalone textindexer shell command.
+  # The matching Fuseki distribution includes the JenaText indexer.
   java -cp "$FUSEKI_JAR" jena.textindexer --desc="$ASSEMBLER"
 fi
 

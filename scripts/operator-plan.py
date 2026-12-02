@@ -88,6 +88,7 @@ def prepare(args):
     active_values = copy.deepcopy(before)
     active_values["data"]["activeClaim"] = args.claim
     active_values["data"]["revision"] = args.revision
+    active_values.get("fuseki", {}).get("persistence", {}).pop("subPath", None)
     active_values["vinyl"]["podAnnotations"]["vocabs.acdh.oeaw.ac.at/data-revision"] = f"{args.claim}/{args.revision}"
     if args.config_map:
         active_values["skosmos"]["config"]["existingConfigMap"] = args.config_map

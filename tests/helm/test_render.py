@@ -310,8 +310,15 @@ class Rendering(unittest.TestCase):
         )
         self.assertNotIn('helm.sh/hook', job['metadata'].get('annotations') or {})
         runtime=find(docs,'StatefulSet')['spec']['template']['spec']['containers'][0]['image']
-        self.assertTrue(runtime.endswith(':5.4.0-r1'))
-        self.assertTrue(pod['containers'][0]['image'].endswith(':5.4.0-r2'))
+        self.assertTrue(runtime.endswith(':6.3.0-r1'))
+        self.assertTrue(pod['containers'][0]['image'].endswith(':6.3.0-r1'))
+    def test_fuseki_mounts_prepared_database_directory(self):
+        values = yaml.safe_load(Path('environments/vocabs-platform-dev.yaml').read_text())
+        pod = find(render(values), 'StatefulSet')['spec']['template']['spec']
+        database = next(m for m in pod['containers'][0]['volumeMounts'] if m['name'] == 'database')
+        self.assertEqual(database['mountPath'], '/fuseki/databases')
+        self.assertEqual(database['subPath'], 'jena63-import-test-20261202')
+        render({'fuseki': {'persistence': {'subPath': '../db'}}}, fail='subPath')
     def test_rejections(self):
         cases = [
           ({'stack':{'version':'unknown'}},'Unknown stack profile'),
@@ -339,7 +346,7 @@ class Rendering(unittest.TestCase):
             find(docs,'StatefulSet')['spec']['template']['spec']['containers'][0]['image']
         )
         self.assertIn(
-            ':5.5.0-r2',
+            ':5.5.0-r1',
             find(docs,'Job')['spec']['template']['spec']['containers'][0]['image']
         )
     def test_activation_and_namespaces(self):
