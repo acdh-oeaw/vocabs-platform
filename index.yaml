@@ -3,6 +3,19 @@ entries:
   vocabs:
   - apiVersion: v2
     appVersion: 2026.09.0-dev
+    created: "2026-12-02T08:15:26.310488631Z"
+    description: ACDH Vocabs platform — Anubis/Nginx gateway, Skosmos, Vinyl Cache
+      and single-writer Fuseki
+    digest: e0b488473bcd6922fe0eaa7d6ff5796232dbbc0896ff84ff480d61344b120b16
+    home: https://github.com/acdh-oeaw/vocabs-platform
+    kubeVersion: '>=1.28.0-0'
+    name: vocabs
+    type: application
+    urls:
+    - https://github.com/acdh-oeaw/vocabs-platform/releases/download/vocabs-0.2.0-dev.28/vocabs-0.2.0-dev.28.tgz
+    version: 0.2.0-dev.28
+  - apiVersion: v2
+    appVersion: 2026.09.0-dev
     created: "2026-10-09T11:11:09.816117832Z"
     description: ACDH Vocabs platform — Anubis/Nginx gateway, Skosmos, Vinyl Cache
       and single-writer Fuseki
@@ -430,4 +443,4 @@ entries:
     urls:
     - https://github.com/acdh-oeaw/vocabs-platform/releases/download/vocabs-0.2.0-dev/vocabs-0.2.0-dev.tgz
     version: 0.2.0-dev
-generated: "2026-10-09T11:11:09.816336667Z"
+generated: "2026-12-02T08:15:26.310753683Z"
