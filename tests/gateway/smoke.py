@@ -45,7 +45,19 @@ def main():
             tmp=Path(tmp);tmp.chmod(0o755)
             config=tmp/'config';config.mkdir(mode=0o755)
             state=tmp/'state';state.mkdir(mode=0o777);state.chmod(0o777) # Disposable test state, mapped container UID.
-            result=subprocess.check_output(['helm','template','vocabs',str(ROOT/'chart/vocabs'),
+            fixtures = {
+                'gateway': {
+                    'anubis': {'signingKey': {'secret': {'create': True}}},
+                    'conceptResolver': {'namespaces': ['concept-a', 'concept-b']},
+                    'externalRedirects': [
+                        {'prefix': prefix, 'targetBaseUrl': f'https://vocabs.dariah.eu/{prefix}', 'status': 301}
+                        for prefix in ['external-vocab', 'other-vocab', 'third-vocab']
+                    ],
+                },
+            }
+            fixture_file = tmp / 'values.yaml'
+            fixture_file.write_text(yaml.safe_dump(fixtures))
+            result=subprocess.check_output(['helm','template','vocabs',str(ROOT/'chart/vocabs'),'-f',str(fixture_file),
                 '--set','global.publicUrl=https://vocabs.example.org/', '--set','gateway.enabled=true',
                 '--set',f'skosmos.service.port={mock.server_port}'],text=True)
             manifests=list(yaml.safe_load_all(result))
@@ -53,6 +65,8 @@ def main():
                 if d and d['kind']=='ConfigMap' and '-gateway-' in d['metadata']['name']:
                     for key,value in d['data'].items():(config/key).write_text(value)
             deployment=next(d for d in manifests if d and d['kind']=='Deployment' and d['metadata']['name'].endswith('-gateway'))
+            signing_key = next(d['stringData']['ed25519-private-key-hex'] for d in manifests
+                               if d and d['kind']=='Secret' and d['metadata']['name'].endswith('-anubis-signing'))
             containers=deployment['spec']['template']['spec']['containers']
             nginx,anubis=containers[1],containers[0]
             run=['run','--rm','--network=host','--read-only','--cap-drop=all','--security-opt=no-new-privileges']
@@ -65,7 +79,11 @@ def main():
             env=[]
             for entry in anubis['env']:
                 # Limit the temporary host-network listener to localhost; the pod listens on :8080.
-                value='127.0.0.1:8080' if entry['name']=='BIND' else entry['value']
+                value = entry.get('value')
+                if entry['name']=='BIND':
+                    value = '127.0.0.1:8080'
+                elif entry['name']=='ED25519_PRIVATE_KEY_HEX':
+                    value = signing_key
                 env+=['-e',entry['name']+'='+value]
             podman(*run,'-d','--name',anubis_name,'-v',f'{config}:/etc/anubis:ro','-v',f'{state}:/data:rw',*env,anubis['image'])
             for _ in range(60):

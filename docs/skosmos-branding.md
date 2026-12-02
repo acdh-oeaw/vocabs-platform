@@ -6,7 +6,7 @@ migration and reference source only; it is not a runtime dependency.
 
 ## ARCHE `/entity` compatibility
 
-Skosmos v3.3 passes an absent `Accept` header through to its content
+Skosmos v3.6 passes an absent `Accept` header through to its content
 negotiation library, which rejects an empty header. The image build applies the
 small `images/skosmos/apply-entity-accept.php` change to the pinned upstream
 `EntityController.php`: an empty header becomes `*/*`. The build fails if that
@@ -105,13 +105,9 @@ behavior, and the absence of legacy jQuery hierarchy/sidebar scripts.
 
 ## Image revision
 
-The current development profile remains on upstream Skosmos `v3.3`. The shared
-ACDH revision remains `r1` for Fuseki and Jena tools, while the profile's
-Skosmos-specific deployed revision is `r3`:
-`ghcr.io/acdh-oeaw/vocabs-skosmos:3.3-r3`. The theme cleanup requires a new
-immutable `3.3-r4` image and a subsequent chart release `0.2.0-dev.8`; neither
-version is changed or published by this cleanup. This avoids an unrelated rebuild/tag
-bump for the data/runtime images.
+The development profile builds `ghcr.io/acdh-oeaw/vocabs-skosmos:3.6-r1` from
+upstream Skosmos `v3.6`. The image build applies the Ubuntu PHP security updates
+before adding the ACDH branding and compatibility fix.
 
 The following legacy files are intentionally not runtime dependencies: all
 Skosmos-2 core PHP/model/controller files, all full-page files under `view/`

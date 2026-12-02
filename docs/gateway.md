@@ -150,8 +150,9 @@ requests are exempted first in the starter policy.
 
 Anubis v1.27.0 was verified as the latest non-prerelease from the official release
 API when implementing this change. The image's UID 1000 and `/ko-app/anubis`
-entrypoint were inspected. The Nginx image is `nginxinc/nginx-unprivileged:1.30.5-alpine`,
-verified in the upstream source and registry with UID/GID 101 and the njs module.
+entrypoint were inspected. The gateway uses `ghcr.io/nginx/nginx-unprivileged:1.30.8-alpine`
+with UID/GID 101 and njs 1.0.2. NGINX 1.30.8 includes the November 18 and 23
+security fixes. [NGINX stable changelog](https://nginx.org/en/CHANGES-1.30)
 Both run non-root with capabilities dropped, no privilege escalation and a
 read-only root filesystem. Nginx has a writable temporary volume; Anubis writes
 only its separate `/data` volume. The chart rejects reusing an active, managed, source or candidate RDF claim for
